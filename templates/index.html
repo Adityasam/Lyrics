@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motif — Lyric Video Maker</title>
+<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ asset('style.css') }}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4z M8 4v5h7V4 M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="{{ asset('favicon.svg') }}" alt="" width="26" height="26">
+    <span class="brand-name">Motif</span>
+    <span class="brand-sub">Lyric video maker</span>
+  </div>
+  <div class="top-actions">
+    <button id="btnSave" class="btn ghost"><svg class="ic"><use href="#i-save"/></svg>Save</button>
+    <label class="btn ghost"><svg class="ic"><use href="#i-open"/></svg>Open<input type="file" id="fileProject" accept=".json" hidden></label>
+    <button id="btnReset" class="btn ghost danger"><svg class="ic"><use href="#i-reset"/></svg>Reset</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============ SETTINGS ============ -->
+  <aside id="left" class="pane">
+    <div class="pane-head">
+      <div class="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="settingsSearch" type="search" placeholder="Search settings">
+      </div>
+    </div>
+    <div class="pane-body">
+      <section class="card media-card">
+        <div class="card-title">Media</div>
+        <label class="drop" id="dropAudio">
+          <span class="drop-ic"><svg class="ic"><use href="#i-music"/></svg></span>
+          <span class="drop-text"><b>Audio</b><small id="audioName">Choose a song</small></span>
+          <input type="file" id="fileAudio" accept="audio/*" hidden>
+        </label>
+        <label class="drop">
+          <span class="drop-ic"><svg class="ic"><use href="#i-image"/></svg></span>
+          <span class="drop-text"><b>Backgrounds</b><small>Add one or more images</small></span>
+          <input type="file" id="fileBg" accept="image/*" multiple hidden>
+        </label>
+        <div id="bgList" class="thumbs"></div>
+        <label class="drop">
+          <span class="drop-ic"><svg class="ic"><use href="#i-type"/></svg></span>
+          <span class="drop-text"><b>Fonts</b><small id="fontCount">Upload .ttf / .otf</small></span>
+          <input type="file" id="fileFont" accept=".ttf,.otf,.ttc" multiple hidden>
+        </label>
+      </section>
+      <div id="controls"></div>
+    </div>
+  </aside>
+
+  <!-- ============ PREVIEW ============ -->
+  <section id="center" class="pane center">
+    <div class="stage-wrap">
+      <div id="stage"><canvas id="pv" width="1920" height="1080"></canvas><div id="pvErr"></div></div>
+    </div>
+
+    <div class="transport">
+      <button id="btnPlay" class="play" title="Play / pause (Space)"><svg class="ic"><use href="#i-play"/></svg></button>
+      <span id="tlabel" class="time">0:00.00</span>
+      <input type="range" id="scrub" class="scrub" min="0" max="100" step="0.01" value="0">
+      <span id="tdur" class="time muted">0:00</span>
+      <div class="vol">
+        <svg class="ic"><use href="#i-vol"/></svg>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+      </div>
+      <audio id="player" preload="auto"></audio>
+    </div>
+
+    <section class="card export-card">
+      <div class="export-info">
+        <div class="card-title">Export</div>
+        <div id="exportSummary" class="muted"></div>
+      </div>
+      <div class="export-actions">
+        <button id="btnCancel" class="btn" hidden>Cancel</button>
+        <a id="dlLink" class="btn success" hidden><svg class="ic"><use href="#i-export"/></svg>Download MP4</a>
+        <button id="btnExport" class="btn primary"><svg class="ic"><use href="#i-export"/></svg>Export MP4</button>
+      </div>
+      <div class="export-progress">
+        <div class="bar"><div id="exportBar"></div></div>
+        <div id="exportStatus" class="muted"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ LYRICS ============ -->
+  <aside id="right" class="pane">
+    <div class="pane-body">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Lyrics</div>
+          <div class="btnrow">
+            <label class="btn sm">Import LRC<input type="file" id="fileLrc" accept=".lrc,.txt" hidden></label>
+            <button id="btnLrc" class="btn sm">Export LRC</button>
+          </div>
+        </div>
+        <textarea id="lyricsText" rows="7" spellcheck="false" placeholder="Paste lyrics, one line per row.&#10;Inline styling: <font=Impact;size=1.5;color=#ff0>word</>&#10;Manual line break: <br>"></textarea>
+        <div class="btnrow end">
+          <button id="btnApply" class="btn" title="Rebuild rows from text, keeping timings by row">Apply text</button>
+        </div>
+      </section>
+
+      <section class="card timing">
+        <div class="card-head">
+          <div class="card-title">Timing</div>
+          <button id="btnTap" class="btn primary sm"><svg class="ic"><use href="#i-tap"/></svg>Tap sync</button>
+        </div>
+        <div class="btnrow toolbar">
+          <button id="btnAuto" class="btn sm" title="Fill missing start times by interpolation / even spread">Auto-fill</button>
+          <div class="seg">
+            <button data-shift="-0.1" class="btn sm" title="Shift all times earlier">−0.1s</button>
+            <button data-shift="0.1" class="btn sm" title="Shift all times later">+0.1s</button>
+          </div>
+          <button id="btnClear" class="btn sm danger">Clear times</button>
+        </div>
+        <div id="tapHelp" class="help" hidden>
+          <span class="pulse"></span><b>Tap sync running</b>
+          <span><kbd>Space</kbd> next line</span><span><kbd>E</kbd> end line</span><span><kbd>Z</kbd> undo</span><span><kbd>Esc</kbd> stop</span>
+        </div>
+        <div class="tablewrap">
+          <table id="tbl">
+            <thead><tr><th>#</th><th>Start</th><th>End</th><th>Text</th><th>Font</th><th>Size</th><th>Color</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </aside>
+</main>
+<script src="{{ asset('vendor/mp4-muxer.js') }}"></script>
+<script src="{{ asset('renderer.js') }}"></script>
+<script src="{{ asset('exporter.js') }}"></script>
+<script src="{{ asset('app.js') }}"></script>
+</body>
+</html>
